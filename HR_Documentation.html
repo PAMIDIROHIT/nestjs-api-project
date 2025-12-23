@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestJS REST API Project - Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e74c3c;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .meta-info {
+            display: flex;
+            justify-content: space-around;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-item strong {
+            display: block;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin: 20px 0 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        
+        th {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .highlight-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .stat-card .number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        .stat-card .label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .architecture-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            white-space: pre;
+            margin: 15px 0;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .endpoint-table td:first-child {
+            font-family: monospace;
+            background: #f1f1f1;
+        }
+        
+        .check {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .section {
+            page-break-inside: avoid;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            text-align: center;
+            color: #7f8c8d;
+        }
+        
+        @media print {
+            body {
+                padding: 20px;
+            }
+            .header {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 NestJS REST API Project</h1>
+        <p class="subtitle">Production-Ready Backend with PostgreSQL (Supabase)</p>
+    </div>
+
+    <div class="meta-info">
+        <div class="meta-item">
+            <strong>DEVELOPER</strong>
+            PAMIDI ROHIT
+        </div>
+        <div class="meta-item">
+            <strong>DATE</strong>
+            December 23, 2024
+        </div>
+        <div class="meta-item">
+            <strong>GITHUB</strong>
+            github.com/PAMIDIROHIT
+        </div>
+        <div class="meta-item">
+            <strong>REPOSITORY</strong>
+            nestjs-api-project
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📋 Executive Summary</h2>
+        <p>
+            This document presents a <strong>production-ready REST API</strong> built with modern technologies
+            including NestJS, TypeScript, PostgreSQL (Supabase), and Docker. The project demonstrates 
+            enterprise-grade backend development practices with comprehensive testing and documentation.
+        </p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number">51</div>
+                <div class="label">Unit Tests</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">8</div>
+                <div class="label">API Endpoints</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">4</div>
+                <div class="label">Modules</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">Docker Ready</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🛠️ Technology Stack</h2>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th>Technology</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Framework</td>
+                <td>NestJS 10.x</td>
+                <td>Enterprise Node.js framework</td>
+            </tr>
+            <tr>
+                <td>Language</td>
+                <td>TypeScript 5.x</td>
+                <td>Type-safe JavaScript</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td>PostgreSQL</td>
+                <td>Relational database</td>
+            </tr>
+            <tr>
+                <td>Cloud</td>
+                <td>Supabase</td>
+                <td>Database hosting</td>
+            </tr>
+            <tr>
+                <td>ORM</td>
+                <td>TypeORM</td>
+                <td>Database abstraction</td>
+            </tr>
+            <tr>
+                <td>Authentication</td>
+                <td>JWT + Passport</td>
+                <td>Token-based auth</td>
+            </tr>
+            <tr>
+                <td>Security</td>
+                <td>Helmet, bcrypt</td>
+                <td>Security headers, password hashing</td>
+            </tr>
+            <tr>
+                <td>Container</td>
+                <td>Docker</td>
+                <td>Containerization</td>
+            </tr>
+            <tr>
+                <td>Testing</td>
+                <td>Jest</td>
+                <td>Unit testing framework</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>📐 System Architecture</h2>
+        <div class="architecture-box">
+┌─────────────────────────────────────────────────────────────────┐
+│                         CLIENT LAYER                            │
+│           (Web Browser, Mobile App, Postman, cURL)              │
+└─────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                       MIDDLEWARE LAYER                          │
+│     ┌─────────┐    ┌─────────┐    ┌─────────────────────┐       │
+│     │ Helmet  │    │  CORS   │    │  Global Validation  │       │
+│     │Security │    │ Headers │    │       Pipe          │       │
+│     └─────────┘    └─────────┘    └─────────────────────┘       │
+└─────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      CONTROLLER LAYER                           │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐      │
+│   │AuthController│  │UsersService  │  │ TasksController  │      │
+│   │   /auth/*    │  │  (internal)  │  │    /tasks/*      │      │
+│   └──────────────┘  └──────────────┘  └──────────────────┘      │
+└─────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                       SERVICE LAYER                             │
+│   ┌─────────────┐   ┌─────────────┐   ┌─────────────────┐       │
+│   │ AuthService │   │UsersService │   │  TasksService   │       │
+│   │   (JWT)     │   │  (bcrypt)   │   │ (CRUD + Auth)   │       │
+│   └─────────────┘   └─────────────┘   └─────────────────┘       │
+└─────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    DATA ACCESS LAYER                            │
+│             ┌───────────────────────────────────┐               │
+│             │      TypeORM Repositories         │               │
+│             │  (User Repository, Task Repo)     │               │
+│             └───────────────────────────────────┘               │
+└─────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      DATABASE LAYER                             │
+│             ┌───────────────────────────────────┐               │
+│             │      PostgreSQL (Supabase)        │               │
+│             │     Tables: users, tasks          │               │
+│             └───────────────────────────────────┘               │
+└─────────────────────────────────────────────────────────────────┘
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💾 Database Design</h2>
+        <div class="architecture-box">
+┌─────────────────────────┐         ┌─────────────────────────┐
+│        USERS            │         │         TASKS           │
+├─────────────────────────┤         ├─────────────────────────┤
+│ id (PK, UUID)           │◄───────►│ id (PK, UUID)           │
+│ email (UNIQUE, INDEX)   │   1:N   │ title (VARCHAR 255)     │
+│ password (HASHED)       │         │ description (TEXT)      │
+│ name (VARCHAR 100)      │         │ status (ENUM)           │
+│ created_at (TIMESTAMP)  │         │ due_date (TIMESTAMP)    │
+│ updated_at (TIMESTAMP)  │         │ user_id (FK, INDEX)     │
+└─────────────────────────┘         │ created_at              │
+                                    │ updated_at              │
+                                    └─────────────────────────┘
+        </div>
+        
+        <h3>Task Status Values</h3>
+        <ul class="feature-list">
+            <li><strong>pending</strong> - Task created but not started</li>
+            <li><strong>in-progress</strong> - Task is being worked on</li>
+            <li><strong>completed</strong> - Task is finished</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📡 API Endpoints</h2>
+        <table class="endpoint-table">
+            <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Auth</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>/auth/register</td>
+                <td>❌</td>
+                <td>Register a new user</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>/auth/login</td>
+                <td>❌</td>
+                <td>Login and get JWT token</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td>/auth/profile</td>
+                <td class="check">✓</td>
+                <td>Get current user profile</td>
+            </tr>
+            <tr>
+                <td>POST</td>
+                <td>/tasks</td>
+                <td class="check">✓</td>
+                <td>Create a new task</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td>/tasks</td>
+                <td class="check">✓</td>
+                <td>List tasks (paginated)</td>
+            </tr>
+            <tr>
+                <td>GET</td>
+                <td>/tasks/:id</td>
+                <td class="check">✓</td>
+                <td>Get specific task</td>
+            </tr>
+            <tr>
+                <td>PATCH</td>
+                <td>/tasks/:id</td>
+                <td class="check">✓</td>
+                <td>Update a task</td>
+            </tr>
+            <tr>
+                <td>DELETE</td>
+                <td>/tasks/:id</td>
+                <td class="check">✓</td>
+                <td>Delete a task</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🔐 Security Implementation</h2>
+        <table>
+            <tr>
+                <th>Security Feature</th>
+                <th>Implementation</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Password Hashing</td>
+                <td>bcrypt (10 rounds)</td>
+                <td>Secure password storage</td>
+            </tr>
+            <tr>
+                <td>Authentication</td>
+                <td>JWT tokens</td>
+                <td>Stateless authentication</td>
+            </tr>
+            <tr>
+                <td>Security Headers</td>
+                <td>Helmet middleware</td>
+                <td>XSS, clickjacking protection</td>
+            </tr>
+            <tr>
+                <td>CORS</td>
+                <td>Configurable origins</td>
+                <td>Cross-origin request control</td>
+            </tr>
+            <tr>
+                <td>Input Validation</td>
+                <td>class-validator</td>
+                <td>SQL injection prevention</td>
+            </tr>
+            <tr>
+                <td>Authorization</td>
+                <td>Owner-based guards</td>
+                <td>Resource access control</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🧪 Test Results</h2>
+        <div class="highlight-box">
+            <h3>✅ All 51 Tests Passing</h3>
+            <p>Comprehensive unit tests covering all services and controllers</p>
+        </div>
+        
+        <table>
+            <tr>
+                <th>Test Suite</th>
+                <th>Tests</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>AuthService</td>
+                <td>9</td>
+                <td class="check">✓ Pass</td>
+            </tr>
+            <tr>
+                <td>AuthController</td>
+                <td>5</td>
+                <td class="check">✓ Pass</td>
+            </tr>
+            <tr>
+                <td>UsersService</td>
+                <td>10</td>
+                <td class="check">✓ Pass</td>
+            </tr>
+            <tr>
+                <td>TasksService</td>
+                <td>19</td>
+                <td class="check">✓ Pass</td>
+            </tr>
+            <tr>
+                <td>TasksController</td>
+                <td>8</td>
+                <td class="check">✓ Pass</td>
+            </tr>
+            <tr style="background: #e8f5e9; font-weight: bold;">
+                <td>TOTAL</td>
+                <td>51</td>
+                <td class="check">✓ All Pass</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🐳 Docker Deployment</h2>
+        <p>The application includes a multi-stage Dockerfile optimized for production:</p>
+        
+        <div class="architecture-box">
+┌─────────────────────────────────────────────────────────────┐
+│                    BUILD STAGE                              │
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────┐  │
+│  │ node:18-alpine  │→ │    npm ci       │→ │  nest build │  │
+│  └─────────────────┘  └─────────────────┘  └─────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  PRODUCTION STAGE                           │
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────┐  │
+│  │  Copy dist/     │→ │ Prod deps only  │→ │ Non-root    │  │
+│  └─────────────────┘  └─────────────────┘  │ user        │  │
+│                                            └─────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+        </div>
+        
+        <h3>Docker Commands</h3>
+        <ul class="feature-list">
+            <li><code>docker-compose up -d --build</code> - Build and start</li>
+            <li><code>docker-compose logs -f api</code> - View logs</li>
+            <li><code>docker-compose down</code> - Stop containers</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>📁 Project Structure</h2>
+        <div class="architecture-box">
+nestjs-api-project/
+├── src/
+│   ├── main.ts                 # Application entry point
+│   ├── app.module.ts           # Root module
+│   ├── auth/                   # Authentication module
+│   │   ├── auth.controller.ts  # Auth endpoints
+│   │   ├── auth.service.ts     # JWT + validation logic
+│   │   ├── dto/                # Data Transfer Objects
+│   │   ├── guards/             # JWT Guard
+│   │   ├── strategies/         # Passport JWT Strategy
+│   │   └── __tests__/          # Unit tests
+│   ├── users/                  # Users module
+│   │   ├── users.service.ts    # User CRUD + bcrypt
+│   │   ├── entities/           # User entity
+│   │   └── __tests__/          # Unit tests
+│   ├── tasks/                  # Tasks module
+│   │   ├── tasks.controller.ts # Task endpoints
+│   │   ├── tasks.service.ts    # Task CRUD logic
+│   │   ├── entities/           # Task entity
+│   │   ├── dto/                # Task DTOs
+│   │   └── __tests__/          # Unit tests
+│   └── common/                 # Shared utilities
+│       ├── filters/            # Exception filter
+│       ├── interceptors/       # Response transformer
+│       └── decorators/         # Custom decorators
+├── Dockerfile                  # Docker configuration
+├── docker-compose.yml          # Docker orchestration
+├── package.json                # Dependencies
+└── README.md                   # Documentation with diagrams
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>✅ Project Deliverables</h2>
+        <ul class="feature-list">
+            <li>Complete NestJS REST API with TypeScript</li>
+            <li>PostgreSQL database integration via Supabase</li>
+            <li>JWT-based authentication system</li>
+            <li>Full CRUD operations for tasks with pagination</li>
+            <li>User ownership validation on all task operations</li>
+            <li>51 comprehensive unit tests (all passing)</li>
+            <li>Docker containerization with multi-stage build</li>
+            <li>Comprehensive README with Mermaid diagrams</li>
+            <li>GitHub repository with complete documentation</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🔗 Repository Links</h2>
+        <table>
+            <tr>
+                <th>Resource</th>
+                <th>URL</th>
+            </tr>
+            <tr>
+                <td>GitHub Repository</td>
+                <td>https://github.com/PAMIDIROHIT/nestjs-api-project</td>
+            </tr>
+            <tr>
+                <td>README (with diagrams)</td>
+                <td>https://github.com/PAMIDIROHIT/nestjs-api-project#readme</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p><strong>Document prepared by:</strong> PAMIDI ROHIT</p>
+        <p>December 23, 2024</p>
+        <p><em>This document can be printed to PDF using browser print (Ctrl+P)</em></p>
+    </div>
+</body>
+</html>
